@@ -6,7 +6,7 @@ Cada item é marcado aqui quando termina. Um PR por marco; os commits citam o it
 ## Marco C: triagem automática de chamados
 
 - [x] **C1** Repositório e n8n rodando no Docker com volume persistente
-- [ ] **C2** Quadro no Trello (`Triagem manual`, `Urgente`, `Normal`, `Dúvida`) e credenciais da API
+- [x] **C2** Quadro no Trello (`Triagem manual`, `Urgente`, `Normal`, `Dúvida`) e credenciais da API
 - [ ] **C3** Webhook no n8n que recebe o chamado e cria cartão no Trello
 - [ ] **C4** Classificação do chamado com LLM (categoria, urgência e resumo)
 - [ ] **C5** Rota de aprovação humana para chamados urgentes
