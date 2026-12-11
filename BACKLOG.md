@@ -7,7 +7,7 @@ Cada item é marcado aqui quando termina. Um PR por marco; os commits citam o it
 
 - [x] **C1** Repositório e n8n rodando no Docker com volume persistente
 - [x] **C2** Quadro no Trello (`Triagem manual`, `Urgente`, `Normal`, `Dúvida`) e credenciais da API
-- [ ] **C3** Webhook no n8n que recebe o chamado e cria cartão no Trello
+- [x] **C3** Webhook no n8n que recebe o chamado e cria cartão no Trello
 - [ ] **C4** Classificação do chamado com LLM (categoria, urgência e resumo)
 - [ ] **C5** Rota de aprovação humana para chamados urgentes
 - [ ] **C6** Ramo de erro e rota de falha segura para `Triagem manual`
