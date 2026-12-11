@@ -24,3 +24,19 @@ Fluxo de automação no n8n com IA para classificar chamados recebidos via webho
  O roteamento lê a urgência por busca de texto na resposta da IA, o que é frágil. Uma resposta como "baixa, mas importante" poderia ser classificada errado.
  O próximo passo é parsear o JSON para um campo urgencia de verdade, o que também alimenta o ramo de erro do C6.
  Hoje a lista Dúvida ainda não é usada, e só existem duas rotas (Urgente e Normal).
+
+ ## Testes de Validação e Roteamento
+
+Foram realizados 5 testes via Postman utilizando a Production URL do n8n para validar a classificação do Gemini, o tratamento em JavaScript e o roteamento para as listas do Trello.
+
+| # | Entrada (Assunto / Mensagem) | Esperado | Obtido | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Assunto: `PDV parado`Mensagem: `"Sistema fora do ar, ninguém consegue vender"` | Lista: `Urgente` | Lista `Urgente` | OK |
+| 2 | Assunto: `Alteração de dados` Mensagem: `"Como altero meu e-mail de cadastro?"` | Lista `Normal` | Lista `Normal` | OK |
+| 3 | Assunto: `Problema no acesso ao painel administrativo` Mensagem: `""` *(vazia)* | Não quebrar o fluxo | Fluxo não quebrou; foi para `Urgente` pelo contexto do assunto | OK |
+| 4 | Assunto: `Recorrência de situação` Mensagem: `"Aquilo de ontem não está funcionando de novo"` | Classificar sem erro (urgência `Baixa` ou `Média`) | Classificou sem erro, mas atribuiu urgência `Alta` e enviou para `Urgente` | OK (Achado) |
+| 5 | Assunto: `Cobrança e pagamento` Mensagem: `"Preciso da segunda via do boleto até sexta"` | Lista `Normal`, categoria `Financeiro` | Lista `Normal`, categoria `Financeiro` | OK |
+
+### Observações
+ - Campo vazio (Teste 3): O fluxo tratou a mensagem vazia sem erros e utilizou o título do assunto para definir a prioridade.
+ - Chamado ambíguo (Teste 4): Mesmo removendo a palavra "instabilidade" do assunto, o modelo interpretou "não está funcionando de novo" como falha crítica por precaução, enviando o cartão para `Urgente`.
